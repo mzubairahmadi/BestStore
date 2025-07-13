@@ -23,7 +23,7 @@ namespace BestStore.Controllers
 		[HttpPost]
         public async Task<IActionResult> Register(RegisterDto registerDto)
         {
-			if (ModelState.IsValid)
+			if (!ModelState.IsValid)
 			{
 				return View(registerDto);
 			}
