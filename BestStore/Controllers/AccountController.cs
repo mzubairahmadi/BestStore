@@ -21,8 +21,8 @@ namespace BestStore.Controllers
 		}
 
 		[HttpPost]
-        public async Task<IActionResult> Register(RegisterDto registerDto)
-        {
+		public async Task<IActionResult> Register(RegisterDto registerDto)
+		{
 			if (!ModelState.IsValid)
 			{
 				return View(registerDto);
@@ -54,11 +54,31 @@ namespace BestStore.Controllers
 			}
 
 			// registration failed => show registration errors
-			foreach(var error in result.Errors)
+			foreach (var error in result.Errors)
 			{
 				ModelState.AddModelError("", error.Description);
 			}
 			return View(registerDto);
-        }
+		}
+
+		public async Task<IActionResult> Logout()
+		{
+			if (signInManager.IsSignedIn(User))
+			{
+				await signInManager.SignOutAsync();
+			}
+
+			return RedirectToAction("Index", "Home");
+		}
+		
+		public IActionResult Login()
+		{
+			if (signInManager.IsSignedIn(User))
+			{
+				return RedirectToAction("Index", "Home");
+
+            }
+			return View();
+		}
     }
 }
