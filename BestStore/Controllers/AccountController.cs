@@ -80,5 +80,16 @@ namespace BestStore.Controllers
             }
 			return View();
 		}
-    }
+
+		[HttpPost]
+		public IActionResult Login(LoginDto loginDto)
+		{
+			if (!ModelState.IsValid)
+			{
+				return View(loginDto);
+			}
+			return View(loginDto);
+		}
+
+	}
 }
