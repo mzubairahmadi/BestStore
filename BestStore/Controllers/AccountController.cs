@@ -82,13 +82,25 @@ namespace BestStore.Controllers
 		}
 
 		[HttpPost]
-		public IActionResult Login(LoginDto loginDto)
+		public async  Task<IActionResult> Login(LoginDto loginDto)
 		{
 			if (!ModelState.IsValid)
 			{
 				return View(loginDto);
 			}
-			return View(loginDto);
+
+			var result = await signInManager.PasswordSignInAsync(loginDto.Email, loginDto.password,
+				loginDto.RememberMe, false);
+			if (result.Succeeded)
+			{
+				// successfully logged in the user
+				return RedirectToAction("Index", "Home");
+			}
+			else
+			{
+				ViewBag.ErrorMessage = "Invalid login attempt. Please try again.";
+			}
+			return View(loginDto  );
 		}
 
 	}
