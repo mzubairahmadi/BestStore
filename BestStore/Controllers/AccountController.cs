@@ -17,12 +17,20 @@ namespace BestStore.Controllers
 		}
         public IActionResult Register()
 		{
+			if (signInManager.IsSignedIn(User))
+			{
+				return RedirectToAction("Index", "Home");
+			}
 			return View();
 		}
 
 		[HttpPost]
 		public async Task<IActionResult> Register(RegisterDto registerDto)
 		{
+			if (signInManager.IsSignedIn(User))
+			{
+				return RedirectToAction("Index", "Home");
+			}
 			if (!ModelState.IsValid)
 			{
 				return View(registerDto);
@@ -84,6 +92,10 @@ namespace BestStore.Controllers
 		[HttpPost]
 		public async  Task<IActionResult> Login(LoginDto loginDto)
 		{
+			if (signInManager.IsSignedIn(User))
+			{
+				return RedirectToAction("Index", "Home");
+			}
 			if (!ModelState.IsValid)
 			{
 				return View(loginDto);
@@ -103,5 +115,9 @@ namespace BestStore.Controllers
 			return View(loginDto  );
 		}
 
+		public IActionResult Profile()
+		{
+			return View();
+		}
 	}
 }
