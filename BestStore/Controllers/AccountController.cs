@@ -117,9 +117,23 @@ namespace BestStore.Controllers
 		}
 
 		[Authorize]
-		public IActionResult Profile()
+		public async Task<IActionResult> Profile()
 		{
-			return View();
+			var appUser = await userManager.GetUserAsync(User);
+			if (appUser == null)
+			{
+				return RedirectToAction("Login", "Account");
+			}
+
+			var profileDto = new ProfileDto()
+			{
+				FirstName = appUser.FirstName,
+				LastName = appUser.LastName,
+				Email = appUser.Email ?? "",
+				PhoneNumber = appUser.PhoneNumber,
+				Address = appUser.Address,
+			};
+			return View(profileDto);
 		}
 
 		public IActionResult AccessDenied()
