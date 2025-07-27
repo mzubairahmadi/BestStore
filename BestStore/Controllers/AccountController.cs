@@ -136,6 +136,19 @@ namespace BestStore.Controllers
 			return View(profileDto);
 		}
 
+		[Authorize]
+		[HttpPost]
+		public async Task<IActionResult> Profile(ProfileDto profileDto)
+		{
+            if (!ModelState.IsValid) 
+            {
+				ViewBag.ErrorMessage = "Please fill all the required fields with valid values";
+				return View(profileDto);
+			}
+
+			ViewBag.SuccessMessage = "Profile updated successfully";
+			return View(profileDto);
+		}
 		public IActionResult AccessDenied()
 		{
 			return RedirectToAction("Index", "Home");
