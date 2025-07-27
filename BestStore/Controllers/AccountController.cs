@@ -145,9 +145,39 @@ namespace BestStore.Controllers
 				ViewBag.ErrorMessage = "Please fill all the required fields with valid values";
 				return View(profileDto);
 			}
+			
+			// get the current user 
+			var appUser = await userManager.GetUserAsync(User);
+			if (appUser == null)
+			{
+				return RedirectToAction("Index", "Home");
+			}
 
-			ViewBag.SuccessMessage = "Profile updated successfully";
+			// update the user profile
+			appUser.FirstName = profileDto.FirstName;
+			appUser.LastName = profileDto.LastName;
+			appUser.Email = profileDto.Email;
+			appUser.PhoneNumber = profileDto.PhoneNumber;
+			appUser.Address = profileDto.Address;
+
+			var result = await userManager.UpdateAsync(appUser);
+
+			if (result.Succeeded)
+			{
+				ViewBag.SuccessMessage = "Profile updated successfully";
+			}
+			else
+			{
+				ViewBag.ErrorMessage = "Unable to update the profile: " + result.Errors.First().Description;
+			}
+			
 			return View(profileDto);
+		}
+
+		[Authorize]
+		public async Task<IActionResult> Password()
+		{
+			return View();
 		}
 		public IActionResult AccessDenied()
 		{
