@@ -179,6 +179,37 @@ namespace BestStore.Controllers
 		{
 			return View();
 		}
+
+		[Authorize]
+		[HttpPost]
+		public async Task<IActionResult> Password(PasswordDto passwordDto)
+		{
+			if (!ModelState.IsValid)
+			{
+				return View();
+			}
+
+			// Get the current user 
+			var appUser = await userManager.GetUserAsync(User);
+			if (appUser == null)
+			{
+				return RedirectToAction ("Index", "Home");
+			}
+
+			// Update the password
+			var result = await userManager.ChangePasswordAsync(appUser,
+				passwordDto.CurrentPassword, passwordDto.NewPassword);
+			if (result.Succeeded)
+			{
+				ViewBag.SuccessMessage = "Password updated successfully!";
+			}
+			else
+			{
+				ViewBag.ErrorMessage = "Error:" + result.Errors.First().Description;
+			}
+
+			return View(); 
+		}
 		public IActionResult AccessDenied()
 		{
 			return RedirectToAction("Index", "Home");
