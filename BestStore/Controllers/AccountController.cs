@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
 
 namespace BestStore.Controllers
 {
@@ -214,5 +215,16 @@ namespace BestStore.Controllers
 		{
 			return RedirectToAction("Index", "Home");
 		}
+
+		public IActionResult ForgotPasswrod()
+		{
+			if (signInManager.IsSignedIn(User))
+			{
+				return RedirectToAction("Index", "Home");
+			}
+			return View();
+		}
+
+		
 	}
 }
