@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
+using System.Formats.Asn1;
 
 namespace BestStore.Controllers
 {
@@ -216,7 +217,7 @@ namespace BestStore.Controllers
 			return RedirectToAction("Index", "Home");
 		}
 
-		public IActionResult ForgotPasswrod()
+		public IActionResult ForgotPassword()
 		{
 			if (signInManager.IsSignedIn(User))
 			{
@@ -225,6 +226,34 @@ namespace BestStore.Controllers
 			return View();
 		}
 
-		
+		[HttpPost]
+		public async Task<IActionResult> ForgotPassword([Required, EmailAddress] string email)
+		{
+			if (signInManager.IsSignedIn(User))
+			{
+				return RedirectToAction("Index", "Home");
+			}
+
+			ViewBag.Email = email;
+			if (!ModelState.IsValid)
+			{
+				ViewBag.EmailError = ModelState["email"].Errors.First().ErrorMessage ?? "Invalid email address.";
+				return View();
+			}
+
+			var user = await userManager.FindByEmailAsync(email);
+
+			if (user != null)
+			{
+				// generate password reset token
+				var token = await userManager.GeneratePasswordResetTokenAsync(user);
+				string resetUrl = Url.ActionLink("ResetPassword", "Account",
+					new { token}) ?? "URL Error";
+			}
+
+			ViewBag.successmessage = "Please check your Email account and click on the Password Reset link!";
+
+			return View();
+		}
 	}
 }
