@@ -30,7 +30,22 @@
 						var roles = await UserManager.GetRolesAsync(user);
 						var rolesStr = string.Join(", ", roles);
 
-						@rolesStr 
+
+						string color = "bg-secondary";
+						if(roles.Contains("admin"))
+						{
+							color = "bg-danger";
+						}
+						else if (roles.Contains("seller"))
+						{
+							color = "bg-warning text-dark";
+						}
+						else if(roles.Contains("client"))
+						{
+							color = "bg-info text-dark";
+						}
+
+						<span class="badge rounded-pill @color">@rolesStr</span>
 					}
 				</td>
 				<td>@user.CreateAt.ToString("MM/dd/yyyy")</td>
