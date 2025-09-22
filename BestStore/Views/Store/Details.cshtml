@@ -10,7 +10,7 @@
 		 <h3 class="mb-3">@Model.Name</h3>
 		 <h3 class="mb-3">@(Model.Price)$</h3>
 
-		 <button type="button" class="btn btn-warning btn-sm ">
+		<button type="button" class="btn btn-warning btn-sm " onclick="addToCart(this, @Model.Id) ">
 			 Add to Cart <i class="bi bg-cart4"></i>
 		 </button>
 
@@ -23,7 +23,7 @@
 			 <div class="col-sm-9">
 				 @Model.Brand
 			 </div>
-
+			 5
 			<div class="row mb-3">
 				<div class="col-sm-3 fw-bold">
 					Category
