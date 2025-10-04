@@ -26,7 +26,7 @@
                     let cookie_value = cookie.substring(cookie.indexOf("=") + 1);
 
                     try {
-                        let cart = JSON.parse(cookie_value);
+                        let cart = JSON.parse(atob(cookie_value));
                         return cart;
                     }
                     catch (exception) {
@@ -40,7 +40,7 @@
         }
 
         function saveCart(cart){
-            let cartStr = JSON.stringify(cart);
+            let cartStr = btoa(JSON.stringify(cart));
 
             // save cookie
             let d = new Date();
@@ -67,7 +67,7 @@
             let cartSize = 0;
             for (var cartItem of Object.entries(cart)) {
                 quantity = cartItem[1]
-                if (isNan(quantity)) continue;
+                if (isNaN(quantity)) continue;
                 cartSize += Number(quantity);
             }
 
