@@ -54,9 +54,9 @@
 
             let quantity = cart[id];
             if(isNaN(quantity)){
-                // quantity is Not a Number => set quantity to 1
+                // quantity is Not a Numbe r => set quantity to 1
                 cart[id] = 1;
-			}
+			}  
             else{
                 cart[id] = Number(quantity) + 1;
             }
@@ -65,7 +65,7 @@
             button.innerHTML = "Added <i class='bi bi-check-lg'></i>"
 
             let cartSize = 0;
-            for (var cartItem of Object.entires(cart)) {
+            for (var cartItem of Object.entries(cart)) {
                 quantity = cartItem[1]
                 if (isNan(quantity)) continue;
                 cartSize += Number(quantity);
