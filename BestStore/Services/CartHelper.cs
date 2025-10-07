@@ -32,5 +32,17 @@ namespace BestStore.Services
 
              return new Dictionary<int, int>();
         }
+
+        public static int GetCartSize(HttpRequest request, HttpResponse response)
+        {
+            int cartSize = 0;
+            var cartDictionary = GetCartDictionary(request, response);
+           
+            foreach (var keyValuePair in cartDictionary)
+            {
+                cartSize += keyValuePair.Value;
+            }
+            return cartSize;
+        }
     }
 }
