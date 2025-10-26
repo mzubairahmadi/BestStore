@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using BestStore.Models;
+using System.Text.Json;
 
 namespace BestStore.Services
 {
@@ -43,6 +44,30 @@ namespace BestStore.Services
                 cartSize += keyValuePair.Value;
             }
             return cartSize;
+        }
+
+        public static List<OrderItem> GetCartItems(HttpRequest request, HttpResponse response
+            , ApplicationDbContext context)
+        {
+            var cartItems = new List<OrderItem>();
+            var cartDictionary = GetCartDictionary(request, response);
+            foreach (var pair in cartDictionary)
+            {
+                int productId = pair.Key;
+                int quantity = pair.Value;
+                var product = context.Products.Find(productId);
+                if (product == null) continue;
+
+                var item = new OrderItem
+                {
+                    Quantity = quantity,
+                    UnitPrice = product.Price,
+                    Product = product,
+                };
+                cartItems.Add(item);
+            }
+
+            return cartItems;
         }
     }
 }

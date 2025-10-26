@@ -20,6 +20,7 @@ namespace BestStore.Controllers
         }
         public IActionResult Index()
         {
+            List<OrderItem> cartItems = CartHelper.GetCartItems(Request, Response,context)
             return View();
         }
     }
