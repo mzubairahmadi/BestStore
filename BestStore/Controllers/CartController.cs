@@ -1,6 +1,26 @@
-﻿namespace BestStore.Controllers
+﻿using BestStore.Models;
+using BestStore.Services;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+
+namespace BestStore.Controllers
 {
-    public class CartController
+    public class CartController : Controller
     {
+        private readonly ApplicationDbContext context;
+        private readonly UserManager<ApplicationUser> userManager;
+        private readonly decimal shippingFee;
+
+        public CartController(ApplicationDbContext context, IConfiguration configuration,
+            UserManager<ApplicationUser> userManager)
+        {
+            this.context = context;
+            this.userManager = userManager;
+            shippingFee = configuration.GetValue<decimal>("CartSettings:ShippingFee");
+        }
+        public IActionResult Index()
+        {
+            return View();
+        }
     }
 }
