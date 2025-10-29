@@ -20,7 +20,14 @@ namespace BestStore.Controllers
         }
         public IActionResult Index()
         {
-            List<OrderItem> cartItems = CartHelper.GetCartItems(Request, Response,context)
+            List<OrderItem> cartItems = CartHelper.GetCartItems(Request, Response, context);
+            decimal subtotal = CartHelper.GetSubtotal(cartItems);
+
+            ViewBag.CartItems = cartItems;
+            ViewBag.ShippingFee = shippingFee;
+            ViewBag.Subtotal = subtotal;
+            ViewBag.Total = subtotal + shippingFee;
+
             return View();
         }
     }

@@ -1,0 +1,38 @@
+﻿
+@{
+}
+
+<div class="row border rounded-3">
+	<div class="col-md-8 p-3">
+		<h4>Shopping Cart</h4>
+		<hr />
+
+		<table class="table align-middle">
+			<tbody>
+				@foreach (var item in ViewBag.CartItems)
+				{
+					<tr>
+						<td >
+							<img src="/products/@item.Product.imageFileName" alt="" class="rounded" width="100" />
+						</td>
+						<td>
+							<h4>@item.Product.Name</h4>
+						</td>
+						<td class="white-space:nowrap">
+							<button type="button" class="btn btn-outline-secondary btn-sm">-</button>
+							<span class="border rounded-3 p-2 m-1">@item.Quantity</span>
+							<button type="button" class="btn btn-outline-secondary btn-sm">+</button>
+						</td>
+						<td>@(item.UnitPrice * item.Quantity)$</td>
+						<td>
+
+						</td>
+					</tr>
+				})
+			</tbody>
+		</table>
+	</div>
+	<div class="col-md-4">
+
+	</div>
+</div>
