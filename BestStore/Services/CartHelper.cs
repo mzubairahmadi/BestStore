@@ -69,5 +69,15 @@ namespace BestStore.Services
 
             return cartItems;
         }
+
+        public static decimal GetSubtotal(List<OrderItem> cartItems)
+        {
+            decimal subtotal = 0;
+            foreach (var  item in cartItems)
+            {
+                subtotal += item.Quantity * item.UnitPrice;
+            }
+            return subtotal;
+        }
     }
 }
