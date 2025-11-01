@@ -38,6 +38,38 @@
 		</table>
 	</div>
 	<div class="col-md-4">
+		<div class=" text-white rounded my-2 p-3" style="background-color: #08618d">
+			<h4>Order Summary</h4>
+			<hr />
 
+			@using Microsoft.AspNetCore.Identity
+			@inject SignInManager<ApplicationUser> SignInManager
+
+			@if (!SignInManager.IsSignedIn(User))
+			{
+				<div class="row">
+					<div class="col">
+						<p>Subtotal:</p>
+					</div>
+					<div class="col">
+						<p class="text-end">@(ViewBag.Subtotal)$</p>
+					</div>
+				</div>
+
+
+				<div class="row">
+					<div class="col d-grid">
+						<a class="btn btn-outline-light" asp-controller="Account" asp-action="Register">Register</a>
+					</div>
+					<div class="col d-grid">
+						<a class="btn btn-outline-light" asp-controller="Account" asp-action="Login">Login</a>
+					</div>
+				</div>
+			}
+			else
+			{
+				<p class="mb-1">Hello, <strong>Guest</strong></p>
+			})
+		</div>
 	</div>
 </div>
